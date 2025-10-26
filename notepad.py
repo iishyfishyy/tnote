@@ -12,7 +12,111 @@ from textual.widgets import TextArea, Footer, Header
 from textual.binding import Binding
 from textual.containers import Container
 from textual.reactive import reactive
-from textual import on
+from textual import on, events
+import re
+
+
+class EnhancedTextArea(TextArea):
+    """TextArea with enhanced selection features."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._last_click_time = 0
+        self._last_click_pos = None
+        self._click_count = 0
+
+    def on_key(self, event: events.Key) -> None:
+        """Handle key events for better selection support."""
+        # Check for Cmd/Ctrl shortcuts (both Mac and Windows/Linux)
+        # In Textual, modifiers are part of the key string
+        key_lower = event.key.lower()
+        if key_lower in ('ctrl+a', 'cmd+a'):
+            # Select all text (Cmd+A on Mac, Ctrl+A on Windows/Linux)
+            self.select_all()
+            event.prevent_default()
+            event.stop()
+            return
+        # Let copy (c), cut (x), paste (v) pass through to TextArea's default handlers
+
+        # Handle backspace and delete for selections
+        if event.key in ("backspace", "delete"):
+            if self.selection.end != self.selection.start:
+                # There's a selection, delete it
+                self.delete_selection()
+                event.prevent_default()
+                event.stop()
+                return
+
+        # For other keys, let the event pass through naturally to TextArea
+
+    def delete_selection(self) -> None:
+        """Delete the currently selected text."""
+        if self.selection.end == self.selection.start:
+            return
+
+        # Replace selection with empty string
+        self.replace("", self.selection.start, self.selection.end)
+
+    def on_click(self, event: events.Click) -> None:
+        """Handle mouse clicks for multi-click selection."""
+        import time
+
+        current_time = time.time()
+        current_pos = (event.x, event.y)
+
+        # Check if this is a multi-click (within 0.5 seconds)
+        if (current_time - self._last_click_time < 0.5 and
+            self._last_click_pos == current_pos):
+            self._click_count += 1
+        else:
+            self._click_count = 1
+
+        self._last_click_time = current_time
+        self._last_click_pos = current_pos
+
+        # Handle based on click count
+        if self._click_count == 2:
+            # Double-click: select word
+            self._select_word_at_cursor()
+            event.prevent_default()
+            event.stop()
+        elif self._click_count == 3:
+            # Triple-click: select line
+            self._select_line_at_cursor()
+            event.prevent_default()
+            event.stop()
+        # Single clicks: let event pass through naturally to TextArea
+
+    def _select_word_at_cursor(self) -> None:
+        """Select the word at the current cursor position."""
+        row, col = self.cursor_location
+        line = self.document.get_line(row)
+
+        if not line or col >= len(line):
+            return
+
+        # Find word boundaries
+        # A word is defined as continuous alphanumeric characters or underscores
+        word_pattern = r'\w+'
+
+        # Find all words in the line
+        for match in re.finditer(word_pattern, line):
+            if match.start() <= col < match.end():
+                # Found the word under cursor
+                start_pos = (row, match.start())
+                end_pos = (row, match.end())
+                self.selection = self.selection.__class__(start_pos, end_pos)
+                break
+
+    def _select_line_at_cursor(self) -> None:
+        """Select the entire line at the current cursor position."""
+        row, col = self.cursor_location
+        line = self.document.get_line(row)
+
+        # Select from start of line to end of line
+        start_pos = (row, 0)
+        end_pos = (row, len(line))
+        self.selection = self.selection.__class__(start_pos, end_pos)
 
 
 class NotepadApp(App):
@@ -39,7 +143,7 @@ class NotepadApp(App):
 
     BINDINGS = [
         Binding("ctrl+q", "quit", "Quit", priority=True),
-        Binding("ctrl+c", "quit", "Quit", show=False, priority=True),
+        Binding("escape", "quit", "Quit", show=False),
         Binding("ctrl+s", "save", "Save", show=False),
     ]
 
@@ -73,7 +177,7 @@ class NotepadApp(App):
                 initial_text = f"# Error loading saved content: {e}\n\n"
 
         yield Header()
-        yield TextArea(
+        yield EnhancedTextArea(
             initial_text,
             id="text-area",
             language="markdown",

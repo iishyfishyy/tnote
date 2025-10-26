@@ -4,12 +4,13 @@ A simple, lightweight terminal-based text editor for quick note-taking and text 
 
 ## Features
 
-- Full mouse support (click to position cursor)
+- Full mouse support (click to position cursor, double-click to select word, triple-click to select line)
 - Line numbers
 - Status bar showing cursor position, line/word/char counts
 - Auto-save to `~/.terminal-notepad/scratch.txt`
 - Built-in undo/redo support
 - Standard keyboard shortcuts (Cmd on Mac, Ctrl on Linux/Windows)
+- Selection with backspace/delete support
 - Cross-platform (macOS, Linux, Windows)
 
 ## Installation
@@ -64,15 +65,18 @@ tnote
 - **Cmd/Ctrl+Shift+Z** (Mac) or **Cmd/Ctrl+Y** (Linux/Windows): Redo
 
 ### Application Control
-- **Ctrl+Q** or **Ctrl+C**: Save and quit
+- **Ctrl+Q** or **Escape**: Save and quit
 - **Ctrl+S**: Manually save (auto-saves every 2 seconds anyway)
 
-### Navigation
+### Navigation & Selection
 - **Arrow keys**: Move cursor
 - **Home/End**: Jump to start/end of line
 - **Cmd/Ctrl+Home/End**: Jump to start/end of document
 - **Page Up/Page Down**: Scroll by page
 - **Mouse click**: Position cursor anywhere
+- **Double-click**: Select word under cursor
+- **Triple-click**: Select entire line
+- **Backspace/Delete**: Delete selected text (works with Cmd/Ctrl+A)
 
 ## Auto-Save
 

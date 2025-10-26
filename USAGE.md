@@ -30,9 +30,11 @@ tnote
 ## Features in Detail
 
 ### Mouse Support
-- Click anywhere in the text area to position your cursor
-- Scroll with mouse wheel or trackpad
-- Select text by clicking and dragging
+- **Single click** - Position cursor anywhere
+- **Double-click** - Select word under cursor
+- **Triple-click** - Select entire line
+- **Click and drag** - Select text
+- **Scroll** - Use mouse wheel or trackpad to scroll
 
 ### Keyboard Shortcuts
 
@@ -43,6 +45,7 @@ tnote
 - **Cmd+V** - Paste from clipboard
 - **Cmd+Z** - Undo last change
 - **Cmd+Shift+Z** - Redo
+- **Backspace/Delete** - Delete character or selected text (e.g., Cmd+A then Backspace deletes all)
 
 #### Text Selection & Editing (Linux/Windows)
 - **Ctrl+A** - Select all text
@@ -51,6 +54,7 @@ tnote
 - **Ctrl+V** - Paste from clipboard
 - **Ctrl+Z** - Undo last change
 - **Ctrl+Y** - Redo
+- **Backspace/Delete** - Delete character or selected text (e.g., Ctrl+A then Backspace deletes all)
 
 #### Navigation
 - **Arrow Keys** - Move cursor one character/line
@@ -61,7 +65,7 @@ tnote
 
 #### Application Control
 - **Ctrl+Q** - Save and quit
-- **Ctrl+C** - Save and quit (alternative)
+- **Escape** - Save and quit (alternative)
 - **Ctrl+S** - Manually save (auto-saves happen every 2 seconds)
 
 ### Auto-Save
@@ -80,6 +84,27 @@ The status bar shows real-time information:
 - **Words** - Word count
 - **Chars** - Character count
 - **File** - Path to auto-save file
+
+### Text Selection Features
+
+The notepad includes powerful text selection features:
+
+**Keyboard Selection**:
+- **Cmd/Ctrl+A** → Selects all text
+- **Cmd/Ctrl+A** → **Backspace/Delete** → Deletes all text (clear the notepad)
+- **Cmd/Ctrl+A** → **Cmd/Ctrl+C** → Copies all text to clipboard
+- **Cmd/Ctrl+A** → **Cmd/Ctrl+X** → Cuts all text to clipboard
+
+**Mouse Selection**:
+- **Double-click on a word** → Selects that word
+- **Triple-click on a line** → Selects the entire line
+- **Click and drag** → Selects custom text range
+
+**After Selecting Text**:
+- Press **Backspace** or **Delete** to remove selected text
+- Press **Cmd/Ctrl+C** to copy
+- Press **Cmd/Ctrl+X** to cut
+- Start typing to replace selected text
 
 ## Use Cases
 
