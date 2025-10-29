@@ -2,6 +2,8 @@
 """
 Terminal Notepad - A simple terminal-based text editor
 """
+__version__ = "0.1.0"
+
 import os
 import sys
 from pathlib import Path

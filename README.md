@@ -1,58 +1,68 @@
 # Terminal Notepad
 
-A simple, lightweight terminal-based text editor for quick note-taking and text editing in your terminal. Perfect for drafting prompts, taking quick notes, or editing text with a mouse-enabled, user-friendly interface.
+[![PyPI version](https://badge.fury.io/py/terminal-notepad.svg)](https://badge.fury.io/py/terminal-notepad)
+[![Python](https://img.shields.io/pypi/pyversions/terminal-notepad.svg)](https://pypi.org/project/terminal-notepad/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+A lightweight, mouse-enabled terminal text editor for quick notes and text editing. Perfect for drafting prompts, taking quick notes, or editing text without leaving your terminal.
 
 ## Features
 
-- Full mouse support (click to position cursor, double-click to select word, triple-click to select line)
-- Line numbers
-- Status bar showing cursor position, line/word/char counts
-- Auto-save to `~/.terminal-notepad/scratch.txt`
-- Built-in undo/redo support
-- Standard keyboard shortcuts (Cmd on Mac, Ctrl on Linux/Windows)
-- Selection with backspace/delete support
-- Cross-platform (macOS, Linux, Windows)
+- **Full mouse support** - Click to position cursor, double-click to select word, triple-click to select line
+- **Auto-save** - Saves every 2 seconds to `~/.terminal-notepad/scratch.txt`
+- **Line numbers** and syntax highlighting
+- **Real-time status bar** - Shows cursor position, line/word/char counts
+- **Standard shortcuts** - Cmd on Mac, Ctrl on Linux/Windows
+- **Undo/redo support**
+- **Cross-platform** - Works on macOS, Linux, and Windows
 
 ## Installation
 
-1. Navigate to this directory:
-   ```bash
-   cd /Users/ishan/Documents/apps/terminal-notepad
-   ```
+### Option 1: Install via pip (Recommended)
 
-2. The virtual environment and dependencies are already set up. To make the `tnote` command available globally, add this directory to your PATH:
+```bash
+pip install terminal-notepad
+```
 
-   **For bash** (add to `~/.bashrc` or `~/.bash_profile`):
-   ```bash
-   export PATH="$PATH:/Users/ishan/Documents/apps/terminal-notepad"
-   ```
+Or install with [pipx](https://pipx.pypa.io/) for an isolated environment:
 
-   **For zsh** (add to `~/.zshrc`):
-   ```bash
-   export PATH="$PATH:/Users/ishan/Documents/apps/terminal-notepad"
-   ```
+```bash
+pipx install terminal-notepad
+```
 
-3. Reload your shell configuration:
-   ```bash
-   source ~/.zshrc  # or source ~/.bashrc
-   ```
+### Option 2: Install via Homebrew (macOS/Linux)
 
-   Or create a symlink to a directory already in your PATH:
-   ```bash
-   ln -s /Users/ishan/Documents/apps/terminal-notepad/tnote /usr/local/bin/tnote
-   ```
+```bash
+brew install iishyfishyy/tap/tnote
+```
+
+### Option 3: Install from source
+
+```bash
+git clone https://github.com/iishyfishyy/tnote.git
+cd tnote
+./install.sh
+```
+
+Then add to your PATH or create a symlink:
+```bash
+# Add to PATH (add to ~/.zshrc or ~/.bashrc)
+export PATH="$PATH:$(pwd)"
+
+# OR create a symlink
+ln -s $(pwd)/tnote /usr/local/bin/tnote
+```
 
 ## Usage
 
 Simply run:
 ```bash
-./tnote
-```
-
-Or if you added it to your PATH:
-```bash
 tnote
 ```
+
+Your text is automatically saved to `~/.terminal-notepad/scratch.txt` every 2 seconds and persists between sessions.
+
+For detailed usage instructions, see [USAGE.md](USAGE.md).
 
 ## Keyboard Shortcuts
 
@@ -78,20 +88,22 @@ tnote
 - **Triple-click**: Select entire line
 - **Backspace/Delete**: Delete selected text (works with Cmd/Ctrl+A)
 
-## Auto-Save
-
-Your text is automatically saved every 2 seconds to:
-```
-~/.terminal-notepad/scratch.txt
-```
-
-This file persists between sessions, so you can close and reopen the notepad without losing your work.
-
 ## Requirements
 
 - Python 3.8 or higher
 - Works on macOS, Linux, and Windows
 
-## Dependencies
+## Contributing
 
-- textual >= 0.47.0 (installed in the virtual environment)
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Links
+
+- [PyPI Package](https://pypi.org/project/terminal-notepad/)
+- [GitHub Repository](https://github.com/iishyfishyy/tnote)
+- [Issue Tracker](https://github.com/iishyfishyy/tnote/issues)
+- [Detailed Usage Guide](USAGE.md)

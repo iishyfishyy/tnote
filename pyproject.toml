@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terminal-notepad"
+version = "0.1.0"
+description = "A lightweight, mouse-enabled terminal text editor for quick notes and text editing"
+authors = [{name = "Ishan Mishra", email = "ishan.mi96@gmail.com"}]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "textual>=0.47.0",
+]
+license = "MIT"
+keywords = ["terminal", "editor", "notepad", "cli", "text-editor", "tui"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Editors",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+tnote = "notepad:main"
+
+[project.urls]
+Homepage = "https://github.com/iishyfishyy/tnote"
+Repository = "https://github.com/iishyfishyy/tnote"
+Issues = "https://github.com/iishyfishyy/tnote/issues"
+Documentation = "https://github.com/iishyfishyy/tnote/blob/main/USAGE.md"
+
+[tool.setuptools]
+py-modules = ["notepad"]
